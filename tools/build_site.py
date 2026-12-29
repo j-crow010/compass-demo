@@ -116,13 +116,13 @@ def home():
     def card(p, cls=""):
         return f"""<a class="card {cls}" href="projects/{p['slug']}.html"><div class="shot"><img src="assets/shots/{p['slug']}.jpg" alt="{e(p['name'])} screenshot" loading="lazy" width="768" height="337"></div>
 <div class="body"><div class="kind">{e(p['kind'])}</div><h3>{e(p['name'])}</h3><p>{e(p['line'])}</p><div class="tags">{''.join(f'<span>{e(v)}</span>' for _, v in p['facts'][1:2])}</div><div class="more">Case study and live demo →</div></div></a>"""
-    return head(f"{NAME} · Sales, go-to-market and AI projects", f"{NAME} builds working tools for sales, finance and AI: prospect research, AI agents, market research and deal analysis. Five live demos.") + bar("home") + f"""
+    return head(f"{NAME} · Finance, real estate, sales and AI projects", f"{NAME}: Cal Poly finance student building tools for finance, real estate, sales and AI. Five live demos.") + bar("home") + f"""
 <main>
 <div class="wrap">
   <section class="hero">
-    <div class="eyebrow">Sales · go-to-market · AI</div>
-    <h1>I build the tools a revenue team <em>wishes it had</em>.</h1>
-    <p class="lede">I'm {NAME}. I look for roles in sales and go-to-market at AI and security startups. Instead of telling you I can research accounts, score leads and work with AI, here are five tools I built that do it. Each one has a live demo you can click through in a minute.</p>
+    <div class="eyebrow">Finance · real estate · sales · AI</div>
+    <h1>I build the tools a team <em>wishes it had</em>.</h1>
+    <p class="lede">I'm {NAME}, a finance student at Cal Poly (B.S. Business Administration, Finance concentration, Economics minor, Dean's List). I'm looking for internships in finance, real estate, sales and AI. Instead of telling you I can analyze deals, research companies and work with AI, here are five tools I built with Claude Code that do it. Each one has a live demo you can click through in a minute.</p>
     <div class="actions"><a class="btn primary" href="compass.html">Try the COMPASS demo</a><a class="btn" href="#work">See all five projects</a><a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></div>
     <div class="proof"><div><b>5</b><span>working projects, each with a live demo</span></div><div><b>26</b><span>free public sources COMPASS researches per account</span></div><div><b>9</b><span>AI agents in Studio Crew, with 4 human approval stops</span></div><div><b>400+</b><span>automated tests across the projects</span></div></div>
   </section>
@@ -132,11 +132,11 @@ def home():
   <div class="grid">{card(feat, 'feature')}{''.join(card(p) for p in rest)}</div>
 </div></section>
 <section class="block"><div class="wrap">
-  <div class="sec-h"><h2>What I bring to a sales team</h2></div>
+  <div class="sec-h"><h2>What I bring to a team</h2></div>
   <div class="cols">
-    <div class="col"><h3>Prospecting that's researched</h3><p>I know what makes an account worth a call: funding, hiring, tech stack, compliance pressure. COMPASS is that checklist turned into software.</p></div>
-    <div class="col"><h3>Comfort with AI, and its limits</h3><p>I build agents with clear jobs, guardrails and human approval. Useful when the product you sell is AI or AI security.</p></div>
-    <div class="col"><h3>Numbers I can defend</h3><p>Scores with reasons, cash flow with assumptions, research with sources. I'd rather show my work than guess.</p></div>
+    <div class="col"><h3>Finance and real estate</h3><p>Cash flow, cap rates, sensitivity to rates, SEC filings and disclosures. Breakline and Market Lens are those skills turned into software.</p></div>
+    <div class="col"><h3>Sales and research</h3><p>I know what makes an account worth a call: funding, hiring, tech stack, timing. COMPASS ranks who to call first and why.</p></div>
+    <div class="col"><h3>AI that I can explain</h3><p>Agents with clear jobs, guardrails and human approval, and numbers with sources. I'd rather show my work than guess.</p></div>
   </div>
 </div></section>
 </main>""" + foot()
@@ -174,7 +174,7 @@ def about():
   <section class="cs-hero">
     <div class="eyebrow">About</div>
     <h1>Hi, I'm {NAME}.</h1>
-    <p class="lede">I'm looking for a sales or go-to-market role at an AI or security startup, where knowing the product and the buyer matters as much as the pitch.</p>
+    <p class="lede">I study Business Administration with a Finance concentration and an Economics minor at Cal Poly San Luis Obispo (Orfalea College of Business, expected May 2028, Dean's List). I'm involved in the Cal Poly Real Estate Club, the Financial Management Association and the Entrepreneurship Club.</p>
   </section>
   <div class="prose">
     <div><h2>How I work</h2><ul>
@@ -182,7 +182,7 @@ def about():
       <li><b>I show my sources.</b> Every score, claim and number in my projects says where it came from, or says it's a guess.</li>
       <li><b>I keep people in charge.</b> My AI agents draft and check; people approve, spend and send.</li>
       <li><b>I watch costs.</b> My projects run on free public data, and paid services stay off unless someone opts in.</li></ul></div>
-    <div><h2>What I'm looking for</h2><p>Sales development, account executive or go-to-market roles at AI and security companies. I'm happy to walk you through any of these projects on a call.</p></div>
+    <div><h2>What I'm looking for</h2><p>Internships in finance, real estate, sales and AI. I've also completed CBRE's sales, facilities management and commercial real estate job simulations on Forage, and I've worked client-facing jobs in busy restaurants and a campus recreation center. I'm happy to walk you through any of these projects on a call.</p></div>
     <div class="callout">The quickest way to reach me is <a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</div>
   </div>
   <div class="next"><a href="index.html#work"><small>See the work</small>All five projects →</a></div>
@@ -196,3 +196,27 @@ if __name__ == "__main__":
     for i, p in enumerate(PROJECTS):
         (ROOT / "projects" / f"{p['slug']}.html").write_text(case(i), encoding="utf-8")
     print("built", 2 + len(PROJECTS), "pages")
+
+
+# ---------------------------------------------------------------- back-to-site button on every demo
+BACK = ('<a data-site-back href="{href}" aria-label="Back to Jaiden Crow\'s website" style="position:fixed;z-index:2147483000;'
+        'left:calc(14px + env(safe-area-inset-left, 0px));bottom:calc(14px + env(safe-area-inset-bottom, 0px));display:inline-flex;align-items:center;gap:6px;'
+        'padding:9px 14px;border-radius:999px;background:#141416;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;text-decoration:none;'
+        'box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18)">&larr; Jaiden Crow</a>')
+
+
+def add_back_buttons():
+    pages = [(ROOT / "compass.html", "index.html#work"), (ROOT / "classic.html", "index.html#work")]
+    pages += [(p, "../index.html#work") for p in (ROOT / "demos").glob("*.html") if p.name not in ("index.html", "hungover-guy.html")]
+    for p, href in pages:
+        s = p.read_text(encoding="utf-8")
+        if "data-site-back" in s:
+            continue
+        tag = BACK.format(href=href)
+        s = s.replace("</body>", tag + "\n</body>", 1) if "</body>" in s else s + "\n" + tag + "\n"
+        p.write_text(s, encoding="utf-8")
+        print("back button:", p.name)
+
+
+if __name__ == "__main__":
+    add_back_buttons()
