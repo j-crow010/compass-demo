@@ -6,7 +6,7 @@
 <title>Breakline demo</title>
 <meta name="description" content="Interactive demo of Breakline, a real estate deal desk. Fictional sample properties; runs entirely in your browser.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<style>/* Breakline demo: COMPASS v2 workspace look (same tokens, light + dark). */
+<style>/* Breakline demo styles. Base tokens + components first; the "blueprint" identity block at the end overrides the tokens. */
 :root {
   --paper: #fbfbfa; --panel: #ffffff; --panel-2: #f4f4f2; --sunk: #f0f0ee;
   --ink: #17171a; --ink2: #4a4a52; --muted: #6b6b73;
@@ -351,6 +351,50 @@ kbd { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(-
 
 .g-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .g-4 > .grid { display: contents; }
+
+
+/* ── Breakline "blueprint" look: its own identity, matching the app ──
+   Grid paper, a dark survey-green sidebar, square drafted corners, Archivo for headings,
+   green as the one accent. Same token names as above, so every component follows. */
+:root {
+  --paper: #f7f9f8; --panel: #ffffff; --panel-2: #f1f5f3; --sunk: #eaf0ec;
+  --ink: #0f1a14; --ink2: #3b4a42; --muted: #64736b; --hair: #d5ded9; --rule: #c3cfc8;
+  --coral: #17784c; --coral-lead: #136040; --accent-soft: rgba(23,120,76,.10);
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Archivo', 'Bahnschrift', 'DIN Alternate', 'Arial Narrow', system-ui, sans-serif;  /* no web fonts: the demo makes no network requests */
+  --band: #062418; --band-ink: #d8f2e1; --grid: rgba(19,96,64,.055);
+  --shadow: none;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #07110c; --panel: #0c1913; --panel-2: #11221a; --sunk: #0a1610; --ink: #e6f2eb; --ink2: #b5c9bd; --muted: #86998e;
+  --hair: #1b3026; --rule: #24402f; --coral: #49b27d; --coral-lead: #7fcfa3; --accent-soft: rgba(73,178,125,.14);
+  --band: #03140c; --grid: rgba(127,207,163,.06); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #07110c; --panel: #0c1913; --panel-2: #11221a; --sunk: #0a1610; --ink: #e6f2eb; --ink2: #b5c9bd; --muted: #86998e;
+  --hair: #1b3026; --rule: #24402f; --coral: #49b27d; --coral-lead: #7fcfa3; --accent-soft: rgba(73,178,125,.14);
+  --band: #03140c; --grid: rgba(127,207,163,.06); color-scheme: dark; }
+body { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
+h1, h2, h3, .top h1, .hero h2, .tour h2 { font-family: var(--display); font-stretch: 112%; }
+.top h1 { text-transform: uppercase; font-weight: 800; font-size: 28px; letter-spacing: -.005em; }
+.card h2, .card h3, .card-hd h3 { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--coral-lead); font-weight: 700; }
+.rail { background: var(--band); border-right: 0; color: var(--band-ink); }
+.logo { color: #fff; text-transform: uppercase; letter-spacing: .1em; font-family: var(--display); font-weight: 800; }
+.logo i { background: none; border: 2px solid #7fcfa3; color: #b3e4c6; border-radius: 0; }
+.rail button.nav { color: rgba(216,242,225,.78); border-radius: 0; border-left: 2px solid transparent; }
+.rail button.nav:hover { background: rgba(255,255,255,.05); color: #fff; }
+.rail button.nav[aria-current="page"] { background: rgba(255,255,255,.1); color: #fff; box-shadow: none; border-left-color: #7fcfa3; }
+.rail button.nav[aria-current="page"] svg { color: #7fcfa3; }
+.side-foot { border-top-color: rgba(255,255,255,.1); }
+.side-btn { color: rgba(216,242,225,.78); border-radius: 0; }
+.side-btn:hover { background: rgba(255,255,255,.05); color: #fff; }
+.rail kbd { background: transparent; color: #b3e4c6; border-color: rgba(255,255,255,.2); }
+.card, .hero, .intro, .tour, .btn, .seg, .seg button, .input, .tag, .chip, .kp-box, .tooltip { border-radius: 2px !important; }
+.card { border-color: var(--rule); }
+.hero { border-color: var(--rule); }
+.hero::before { border-radius: 0; width: 4px; top: 0; bottom: 0; }
+.btn.primary { background: var(--band); color: #fff; }
+.intro.v2 { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--coral) 30%, transparent); }
+@media (max-width: 767px) { .rail { border-bottom: 0; } }
 </style>
 </head>
 <body>
