@@ -120,9 +120,9 @@ def home():
 <main>
 <div class="wrap">
   <section class="hero">
-    <div class="eyebrow">Finance · real estate · sales · AI</div>
+    <div class="eyebrow">Wealth management · enterprise sales · AI</div>
     <h1>I build the tools a team <em>wishes it had</em>.</h1>
-    <p class="lede">I'm {NAME}, a finance student at Cal Poly (B.S. Business Administration, Finance concentration, Economics minor, Dean's List). I'm looking for internships in finance, real estate, sales and AI. Instead of telling you I can analyze deals, research companies and work with AI, here are five tools I built with Claude Code that do it. Each one has a live demo you can click through in a minute.</p>
+    <p class="lede">I'm {NAME}, a finance student at Cal Poly (B.S. Business Administration, Finance concentration, Economics minor, Dean's List). I'm looking for internships in wealth management, enterprise sales, AI startups and AI security, and I'm open to other roles in finance and real estate. Instead of telling you I can analyze deals, research companies and work with AI, here are five tools I built with Claude Code that do it. Each one has a live demo you can click through in a minute.</p>
     <div class="actions"><a class="btn primary" href="compass.html">Try the COMPASS demo</a><a class="btn" href="#work">See all five projects</a><a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></div>
     <div class="proof"><div><b>5</b><span>working projects, each with a live demo</span></div><div><b>26</b><span>free public sources COMPASS researches per account</span></div><div><b>9</b><span>AI agents in Studio Crew, with 4 human approval stops</span></div><div><b>400+</b><span>automated tests across the projects</span></div></div>
   </section>
@@ -182,7 +182,7 @@ def about():
       <li><b>I show my sources.</b> Every score, claim and number in my projects says where it came from, or says it's a guess.</li>
       <li><b>I keep people in charge.</b> My AI agents draft and check; people approve, spend and send.</li>
       <li><b>I watch costs.</b> My projects run on free public data, and paid services stay off unless someone opts in.</li></ul></div>
-    <div><h2>What I'm looking for</h2><p>Internships in finance, real estate, sales and AI. I've also completed CBRE's sales, facilities management and commercial real estate job simulations on Forage, and I've worked client-facing jobs in busy restaurants and a campus recreation center. I'm happy to walk you through any of these projects on a call.</p></div>
+    <div><h2>What I'm looking for</h2><p>Internships in wealth management, enterprise sales, AI startups and AI security. I'm open to other roles too, especially in finance and real estate. I've also completed CBRE's sales, facilities management and commercial real estate job simulations on Forage, and I've worked client-facing jobs in busy restaurants and a campus recreation center. I'm happy to walk you through any of these projects on a call.</p></div>
     <div class="callout">The quickest way to reach me is <a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</div>
   </div>
   <div class="next"><a href="index.html#work"><small>See the work</small>All five projects →</a></div>
