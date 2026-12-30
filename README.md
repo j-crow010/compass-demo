@@ -1,7 +1,8 @@
-# Jaiden Crow · projects
+# COMPASS demo
 
-Portfolio site with five live demos: https://j-crow010.github.io/compass-demo/
+Interactive, read-only demo of COMPASS: startup account research from 26 free public sources, ranked with cited reasons and a drafted opener.
 
-- `index.html`, `about.html`, `projects/*.html`: built by `python tools/build_site.py` (styles in `assets/site.css`)
-- `compass.html` (COMPASS, v2 UI) and `classic.html`: built by `publish-demo.ps1` in the compass repo
-- `demos/`: Studio Crew, Market Lens, Breakline and Life OS demos (sample or placeholder data)
+- **Live demo:** https://j-crow010.github.io/compass-demo/ (add `?intro` for the intro bar)
+- **Classic design:** https://j-crow010.github.io/compass-demo/classic.html
+
+Built by Jaiden Crow (designed, built with Claude Code). This repo holds only the built demo pages.
